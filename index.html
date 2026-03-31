@@ -3,187 +3,79 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lily</title>
+<title>Lily's Day</title>
 
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
-
 body {
-  background: linear-gradient(120deg, #ffe4ec, #ffd6e7, #fff0f5);
-  font-family: 'Helvetica Neue', sans-serif;
+  margin:0;
+  background:#ffe4ec;
   overflow:hidden;
+  font-family:sans-serif;
 }
 
-/* barras cinema */
-.topbar, .bottombar {
-  position:fixed;
-  width:100%;
+#player {
+  width:40px;
   height:40px;
-  background:black;
-  z-index:10;
-}
-.topbar { top:0; }
-.bottombar { bottom:0; }
-
-/* container */
-.container {
-  width:100vw;
-  height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:60px 40px;
-}
-
-/* texto */
-.text {
-  font-size:30px;
-  color:#4a2b35;
-  max-width:800px;
-  opacity:0;
-  transform: translateY(20px);
-  transition: all 1.5s ease;
-}
-
-.show {
-  opacity:1;
-  transform: translateY(0);
-}
-
-/* partículas */
-.particle {
-  position:absolute;
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  background: rgba(255,182,193,0.5);
-  filter: blur(2px);
-  animation: float 10s linear infinite;
-}
-
-@keyframes float {
-  from { transform: translateY(100vh); }
-  to { transform: translateY(-10vh); }
-}
-
-/* botão música */
-.music {
-  position:fixed;
-  bottom:50px;
-  right:20px;
-  padding:10px 14px;
-  border-radius:20px;
-  border:none;
   background:#ff69b4;
-  color:white;
-  font-size:14px;
+  position:absolute;
+  left:50%;
+  top:50%;
+  border-radius:10px;
 }
 
-/* rotação */
-.rotate {
+.object {
+  width:30px;
+  height:30px;
+  background:#fff;
+  border-radius:50%;
+  position:absolute;
+}
+
+#textBox {
   position:fixed;
-  bottom:10px;
-  width:100%;
-  text-align:center;
-  font-size:12px;
-  color:#a06a7c;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  padding:15px;
+  border-radius:15px;
+  display:none;
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar"></div>
-<div class="bottombar"></div>
+<div id="player"></div>
 
-<div class="container">
-  <div id="text" class="text"></div>
-</div>
+<div class="object" style="left:20%; top:30%;" onclick="show('you are literally one of the funniest people i know')"></div>
+<div class="object" style="left:70%; top:40%;" onclick="show('your laugh makes everything better')"></div>
+<div class="object" style="left:40%; top:70%;" onclick="show('you have main character energy fr')"></div>
 
-<button class="music" onclick="openMusic()">play soundtrack</button>
-
-<div class="rotate">rotate your phone ↔</div>
+<div id="textBox"></div>
 
 <script>
-const scenes = [
-"Lily.",
-"",
-"this feels like a good film.",
-"",
-"you know the type—",
-"",
-"the one that's just... easy to like.",
-"",
-"funny in the right moments.",
-"",
-"a little chaotic.",
-"",
-"but somehow comforting.",
-"",
-"yeah.",
-"",
-"that's you.",
-"",
-"you make things better",
-"without even trying.",
-"",
-"and your laugh?",
-"",
-"definitely a highlight.",
-"",
-"",
-"if this were a soundtrack—",
-"",
-"it'd be very 1989 coded.",
-"",
-"",
-"so yeah...",
-"",
-"this is a good one.",
-"",
-"mostly because of you.",
-"",
-"",
-"happy birthday, Lily 💮"
-];
+const player = document.getElementById("player");
+let x = window.innerWidth/2;
+let y = window.innerHeight/2;
 
-let i = 0;
-const text = document.getElementById("text");
+document.addEventListener("keydown", e => {
+  if(e.key === "ArrowUp") y -= 10;
+  if(e.key === "ArrowDown") y += 10;
+  if(e.key === "ArrowLeft") x -= 10;
+  if(e.key === "ArrowRight") x += 10;
 
-function nextScene(){
-  if(i < scenes.length){
-    text.classList.remove("show");
+  player.style.left = x + "px";
+  player.style.top = y + "px";
+});
 
-    setTimeout(()=>{
-      text.innerText = scenes[i];
-      text.classList.add("show");
-      i++;
-    },500);
-  }
+function show(msg){
+  const box = document.getElementById("textBox");
+  box.innerText = msg;
+  box.style.display = "block";
+
+  setTimeout(()=> box.style.display="none", 3000);
 }
-
-// automático
-setInterval(nextScene, 3200);
-
-// partículas
-setInterval(()=>{
-  const p = document.createElement("div");
-  p.className = "particle";
-  p.style.left = Math.random()*100+"vw";
-  p.style.animationDuration = (6 + Math.random()*6) + "s";
-  document.body.appendChild(p);
-
-  setTimeout(()=>p.remove(),10000);
-},250);
-
-// música
-function openMusic(){
-  window.open("https://www.youtube.com/results?search_query=taylor+swift+1989", "_blank");
-}
-
-// start
-setTimeout(nextScene, 1000);
 </script>
 
 </body>
