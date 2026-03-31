@@ -9,116 +9,149 @@
 * { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-  height:100vh;
-  background: radial-gradient(circle at center, #1a0f14, #000);
-  color:#f8e9ef;
-  font-family: 'Georgia', serif;
+  background: linear-gradient(120deg, #ffe4ec, #ffd6e7, #fff0f5);
+  font-family: 'Helvetica Neue', sans-serif;
   overflow:hidden;
 }
 
-.scene {
-  position:absolute;
+/* barras cinema */
+.topbar, .bottombar {
+  position:fixed;
   width:100%;
-  height:100%;
+  height:40px;
+  background:black;
+  z-index:10;
+}
+.topbar { top:0; }
+.bottombar { bottom:0; }
+
+/* container */
+.container {
+  width:100vw;
+  height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
   text-align:center;
-  padding:30px;
+  padding:60px 40px;
 }
 
+/* texto */
 .text {
-  max-width:320px;
-  font-size:18px;
-  line-height:1.6;
+  font-size:30px;
+  color:#4a2b35;
+  max-width:800px;
   opacity:0;
-  transition:opacity 1.5s ease;
+  transform: translateY(20px);
+  transition: all 1.5s ease;
 }
 
 .show {
   opacity:1;
+  transform: translateY(0);
 }
 
-.lily {
+/* partículas */
+.particle {
   position:absolute;
-  width:120px;
-  height:120px;
+  width:10px;
+  height:10px;
   border-radius:50%;
-  background: radial-gradient(circle, rgba(255,182,193,0.15), transparent);
-  filter: blur(20px);
-  animation: float 12s linear infinite;
+  background: rgba(255,182,193,0.5);
+  filter: blur(2px);
+  animation: float 10s linear infinite;
 }
 
 @keyframes float {
   from { transform: translateY(100vh); }
-  to { transform: translateY(-20vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* botão música */
+.music {
+  position:fixed;
+  bottom:50px;
+  right:20px;
+  padding:10px 14px;
+  border-radius:20px;
+  border:none;
+  background:#ff69b4;
+  color:white;
+  font-size:14px;
+}
+
+/* rotação */
+.rotate {
+  position:fixed;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  color:#a06a7c;
 }
 </style>
 </head>
 
 <body>
 
-<div class="scene">
+<div class="topbar"></div>
+<div class="bottombar"></div>
+
+<div class="container">
   <div id="text" class="text"></div>
 </div>
+
+<button class="music" onclick="openMusic()">play soundtrack</button>
+
+<div class="rotate">rotate your phone ↔</div>
 
 <script>
 const scenes = [
 "Lily.",
 "",
-"if this were a film—",
+"this feels like a good film.",
 "",
-"you'd be the character everyone likes immediately.",
+"you know the type—",
 "",
-"not because you're trying to be.",
+"the one that's just... easy to like.",
 "",
-"but because you're just... you.",
+"funny in the right moments.",
 "",
-"funny without effort.",
-"random in the best way.",
+"a little chaotic.",
 "",
-"the kind of person that makes things feel lighter.",
+"but somehow comforting.",
 "",
-"like every scene is better when you're in it.",
+"yeah.",
 "",
-"you have that energy.",
+"that's you.",
 "",
-"the kind you don't really explain.",
+"you make things better",
+"without even trying.",
 "",
-"you just notice it.",
+"and your laugh?",
 "",
-"",
-"also, your laugh?",
-"yeah, that's definitely a highlight.",
+"definitely a highlight.",
 "",
 "",
-"so if this is a film—",
+"if this were a soundtrack—",
 "",
-"it's a good one.",
+"it'd be very 1989 coded.",
+"",
+"",
+"so yeah...",
+"",
+"this is a good one.",
 "",
 "mostly because of you.",
 "",
 "",
-"happy birthday 🎂",
-"",
-"stay exactly like this."
+"happy birthday, Lily 💮"
 ];
 
 let i = 0;
 const text = document.getElementById("text");
 
-// lírios abstratos
-setInterval(()=>{
-  const l = document.createElement("div");
-  l.className = "lily";
-  l.style.left = Math.random()*100+"vw";
-  l.style.animationDuration = (10 + Math.random()*10) + "s";
-  document.body.appendChild(l);
-
-  setTimeout(()=>l.remove(),15000);
-},2000);
-
-function showNext(){
+function nextScene(){
   if(i < scenes.length){
     text.classList.remove("show");
 
@@ -130,9 +163,27 @@ function showNext(){
   }
 }
 
-document.body.addEventListener("click", showNext);
+// automático
+setInterval(nextScene, 3200);
 
-setTimeout(showNext, 1000);
+// partículas
+setInterval(()=>{
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random()*100+"vw";
+  p.style.animationDuration = (6 + Math.random()*6) + "s";
+  document.body.appendChild(p);
+
+  setTimeout(()=>p.remove(),10000);
+},250);
+
+// música
+function openMusic(){
+  window.open("https://www.youtube.com/results?search_query=taylor+swift+1989", "_blank");
+}
+
+// start
+setTimeout(nextScene, 1000);
 </script>
 
 </body>
